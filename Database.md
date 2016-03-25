@@ -67,7 +67,7 @@ The temps table stores different temperatures of the vehicle (if available) to k
 *Note*: If data did not change since the last timestamp then a new entry will be ignored to save device storage.
 
 | name           | required | type | comments | PID | Bytes returned |
-| --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | engine_coolant | no       |  | -40 - 215 * C                  | 05 (67)        | 1 (3)  |
 | intake_air     | no       |  | -40 - 215 * C                  | 0F (68)        | 1 (7)  |
 | catalyst_temp  | no       |  | Average of all sensors (max 4) | 3C, 3D, 3E, 3F | 2 each |
