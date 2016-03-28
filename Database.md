@@ -79,7 +79,7 @@ The temps table stores different temperatures of the vehicle (if available) to k
 | created        | yes      | NUMERIC (DATETIME) | Date and time of created       |                |        |
 
 
-Tables creation SQL: 
+## Tables creation SQL: ##
 ```
 CREATE TABLE `vehicles` (
 	`id`	INTEGER NOT NULL,
