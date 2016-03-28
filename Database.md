@@ -70,10 +70,10 @@ The temps table stores different temperatures of the vehicle (if available) to k
 | -------------- | -------- | ------------------ | ------------------------------ | -------------- | ------ |
 | id             | yes      | INTEGER (INT)      | Primary key                    |                |        |
 | trip_id        | yes      | INTEGER (INT)      | Foreign key to trips table     |                |        |
-| engine_coolant | no       | NUMERIC (INT)      | -40 - 215 * C                  | 05 (67)        | 1 (3)  |
-| intake_air     | no       | NUMERIC (INT)      | -40 - 215 * C                  | 0F (68)        | 1 (7)  |
-| catalyst_temp  | no       | NUMERIC (INT)      | Average of all sensors (max 4) | 3C, 3D, 3E, 3F | 2 each |
-| ambient_air    | no       | NUMERIC (INT)      | -40 - 215 * C                  | 46             | 1      |
-| engine_oil     | no       | NUMERIC (INT)      | -40 - 210 * C                  | 5C             | 1      |
-| turbocharger   | no       | NUMERIC (INT)      | Average of all sensors (max 2) | 75 (76)        | 7 (7)  | 
+| engine_coolant | no       | REAL (FLOAT)       | -40 - 215 * C                  | 05 (67)        | 1 (3)  |
+| intake_air     | no       | REAL (FLOAT)       | -40 - 215 * C                  | 0F (68)        | 1 (7)  |
+| catalyst_temp  | no       | REAL (FLOAT)       | Average of all sensors (max 4) | 3C, 3D, 3E, 3F | 2 each |
+| ambient_air    | no       | REAL (FLOAT)       | -40 - 215 * C                  | 46             | 1      |
+| engine_oil     | no       | REAL (FLOAT)       | -40 - 210 * C                  | 5C             | 1      |
+| turbocharger   | no       | REAL (FLOAT)       | Average of all sensors (max 2) | 75 (76)        | 7 (7)  | 
 | created        | yes      | NUMERIC (DATETIME) | Date and time of created       |                |        |
