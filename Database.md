@@ -45,19 +45,19 @@ The position table stores the current position of the device using the android l
 | ---------- | -------- | ------------------ | -------------------------------------------------- |
 | id         | yes      | INTEGER (INT)      | Primary key                                        |
 | trip_id    | yes      | INTEGER (INT)      | Foreign key to trips table                         |
-| lat        | yes      | REAL (DOUBLE)      | Latitudinal position on earth from GPS in degrees  |
-| lon        | yes      | REAL (DOUBLE)      | Longitudinal position on earth from GPS in degrees |
+| lat        | no       | REAL (DOUBLE)      | Latitudinal position on earth from GPS in degrees  |
+| lon        | no       | REAL (DOUBLE)      | Longitudinal position on earth from GPS in degrees |
 | bearing    | no       | REAL (FLOAT)       | Bearing (direction) from GPS in degrees            |
 | altitude   | no       | REAL (DOUBLE)      | Altitude (height) in from GPS in meters            |
 | accuracy   | no       | REAL (FLOAT)       | Estimated accuracy from GPS in meters              |
 | speed      | no       | REAL (FLOAT)       | Speed over ground from GPS in meters/second        |
 | satellites | no       | INTEGER (INT)      | Number of currently connected to satellites        |
-| accel_x    | yes      | REAL (FLOAT)       | Acceleration in the x dimension in m/s2            |
-| accel_y    | yes      | REAL (FLOAT)       | Acceleration in the y dimension in m/s2            |
-| accel_z    | yes      | REAL (FLOAT)       | Acceleration in the z dimension in m/s2            |
-| gyro_x     | yes      | REAL (FLOAT)       | Vector of rotation in the x direction in rad/s     |
-| gyro_y     | yes      | REAL (FLOAT)       | Vector of rotation in the y direction in rad/s     |
-| gyro_z     | yes      | REAL (FLOAT)       | Vector of rotation in the z direction in rad/s     |
+| accel_x    | no       | REAL (FLOAT)       | Acceleration in the x dimension in m/s2            |
+| accel_y    | no       | REAL (FLOAT)       | Acceleration in the y dimension in m/s2            |
+| accel_z    | no       | REAL (FLOAT)       | Acceleration in the z dimension in m/s2            |
+| gyro_x     | no       | REAL (FLOAT)       | Vector of rotation in the x direction in rad/s     |
+| gyro_y     | no       | REAL (FLOAT)       | Vector of rotation in the y direction in rad/s     |
+| gyro_z     | no       | REAL (FLOAT)       | Vector of rotation in the z direction in rad/s     |
 | created    | yes      | NUMERIC (DATETIME) | Date and time of created                           |
 
 
@@ -77,3 +77,74 @@ The temps table stores different temperatures of the vehicle (if available) to k
 | engine_oil     | no       | REAL (FLOAT)       | -40 - 210 * C                  | 5C             | 1      |
 | turbocharger   | no       | REAL (FLOAT)       | Average of all sensors (max 2) | 75 (76)        | 7 (7)  | 
 | created        | yes      | NUMERIC (DATETIME) | Date and time of created       |                |        |
+
+
+Tables creation SQL: 
+```
+CREATE TABLE `vehicles` (
+	`id`	INTEGER NOT NULL,
+	`name`	TEXT NOT NULL,
+	`vin`	TEXT UNIQUE,
+	`make`	TEXT,
+	`model`	TEXT,
+	`year`	TEXT,
+	`color`	TEXT,
+	`plate`	TEXT,
+	`state`	TEXT,
+	`active`	NUMERIC NOT NULL DEFAULT 1,
+	`created`	NUMERIC NOT NULL,
+	`modified`	NUMERIC NOT NULL,
+	`deleted`	NUMERIC,
+	PRIMARY KEY(id)
+) WITHOUT ROWID
+
+CREATE TABLE `trips` (
+	`id`	INTEGER NOT NULL,
+	`vehicle_id`	INTEGER NOT NULL,
+	`start_time`	NUMERIC,
+	`end_time`	NUMERIC,
+	`synced`	NUMERIC NOT NULL DEFAULT 0,
+	`view_count`	INTEGER DEFAULT 0,
+	`active`	NUMERIC NOT NULL DEFAULT 1,
+	`created`	NUMERIC NOT NULL,
+	`modified`	NUMERIC NOT NULL,
+	`deleted`	NUMERIC,
+	PRIMARY KEY(id),
+	FOREIGN KEY(`vehicle_id`) REFERENCES vehicles(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+
+CREATE TABLE `positions` (
+	`id`	INTEGER NOT NULL,
+	`trip_id`	INTEGER NOT NULL,
+	`lat`	REAL,
+	`lon`	REAL,
+	`bearing`	REAL,
+	`altitude`	REAL,
+	`accuracy`	REAL,
+	`speed`	REAL,
+	`satellites`	INTEGER,
+	`accel_x`	REAL,
+	`accel_y`	REAL,
+	`accel_z`	REAL,
+	`gyro_x`	REAL,
+	`gyro_y`	REAL,
+	`gyro_z`	REAL,
+	`created`	NUMERIC NOT NULL,
+	PRIMARY KEY(id),
+	FOREIGN KEY(`trip_id`) REFERENCES trips(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+
+CREATE TABLE `temps` (
+	`id`	INTEGER NOT NULL,
+	`trip_id`	INTEGER NOT NULL,
+	`engin_coolant`	REAL,
+	`intake_air`	REAL,
+	`catalyst`	REAL,
+	`ambient_air`	REAL,
+	`engine_oil`	REAL,
+	`turbocharger`	REAL,
+	`created`	NUMERIC NOT NULL,
+	PRIMARY KEY(id),
+	FOREIGN KEY(`trip_id`) REFERENCES trips(id) ON DELETE CASCADE
+) WITHOUT ROWID;
+```
