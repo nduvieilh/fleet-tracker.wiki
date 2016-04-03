@@ -90,7 +90,7 @@ The vitals table stores various information on engine vitals such as torque, loa
 | trip_id           | yes      | INTEGER (INT)      | Foreign key to trips table     |                |        |
 | engine_rpm        | no       | REAL (FLOAT)       | 0 - 16,383.75                  | 0C             | 2      |
 | speed_obd         | no       | REAL (FLOAT)       | 0 - 255 km/h                   | 0D             | 1      |
-| MAF air flow rate | no       | REAL (FLOAT)       | 0 - 655.35 gram/sec            | 10             | 2      |
+| air_flow_rate     | no       | REAL (FLOAT)       | 0 - 655.35 gram/sec            | 10             | 2      |
 | throttle_position | no       | INTEGER (INT)      | 0 - 100 %                      | 11             | 1      |
 | load              | no       | REAL (FLOAT)       | 0 - 25,700 %                   | 43             | 2      |
 | torque            | no       | REAL (FLOAT)       | 0 - 65,535 Nm                  | 63             | 2      |
