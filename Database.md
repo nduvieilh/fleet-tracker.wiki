@@ -102,8 +102,8 @@ The vitals table stores various information on engine vitals such as torque, loa
 
 ## Tables creation SQL: ##
 ```
-CREATE TABLE `vehicles` (
-	`id`	INTEGER NOT NULL,
+CREATE TABLE "vehicles" (
+	`id`	INTEGER PRIMARY KEY,
 	`name`	TEXT NOT NULL,
 	`vin`	TEXT UNIQUE,
 	`make`	TEXT,
@@ -115,12 +115,11 @@ CREATE TABLE `vehicles` (
 	`active`	NUMERIC NOT NULL DEFAULT 1,
 	`created`	NUMERIC NOT NULL,
 	`modified`	NUMERIC NOT NULL,
-	`deleted`	NUMERIC,
-	PRIMARY KEY(id)
-) WITHOUT ROWID
+	`deleted`	NUMERIC
+);
 
-CREATE TABLE `trips` (
-	`id`	INTEGER NOT NULL,
+CREATE TABLE "trips" (
+	`id`	INTEGER PRIMARY KEY,
 	`vehicle_id`	INTEGER NOT NULL,
 	`start_time`	NUMERIC,
 	`end_time`	NUMERIC,
@@ -130,47 +129,11 @@ CREATE TABLE `trips` (
 	`created`	NUMERIC NOT NULL,
 	`modified`	NUMERIC NOT NULL,
 	`deleted`	NUMERIC,
-	PRIMARY KEY(id),
-	FOREIGN KEY(`vehicle_id`) REFERENCES vehicles(id) ON DELETE CASCADE
-) WITHOUT ROWID;
+	FOREIGN KEY(`vehicle_id`) REFERENCES `vehicle`(`id`)
+);
 
-CREATE TABLE `positions` (
-	`id`	INTEGER NOT NULL,
-	`trip_id`	INTEGER NOT NULL,
-	`lat`	REAL,
-	`lon`	REAL,
-	`bearing`	REAL,
-	`altitude`	REAL,
-	`accuracy`	REAL,
-	`speed_gps`	REAL,
-	`satellites`	INTEGER,
-	`accel_x`	REAL,
-	`accel_y`	REAL,
-	`accel_z`	REAL,
-	`gyro_x`	REAL,
-	`gyro_y`	REAL,
-	`gyro_z`	REAL,
-	`created`	NUMERIC NOT NULL,
-	PRIMARY KEY(id),
-	FOREIGN KEY(`trip_id`) REFERENCES trips(id) ON DELETE CASCADE
-) WITHOUT ROWID;
-
-CREATE TABLE `temps` (
-	`id`	INTEGER NOT NULL,
-	`trip_id`	INTEGER NOT NULL,
-	`engine_coolant`	REAL,
-	`intake_air`	REAL,
-	`catalyst`	REAL,
-	`ambient_air`	REAL,
-	`engine_oil`	REAL,
-	`turbocharger`	REAL,
-	`created`	NUMERIC NOT NULL,
-	PRIMARY KEY(id),
-	FOREIGN KEY(`trip_id`) REFERENCES trips(id) ON DELETE CASCADE
-) WITHOUT ROWID;
-
-CREATE TABLE `vitals` (
-	`id`	INTEGER NOT NULL,
+CREATE TABLE "vitals" (
+	`id`	INTEGER PRIMARY KEY,
 	`trip_id`	INTEGER NOT NULL,
 	`engine_rpm`	REAL,
 	`speed_obd`	REAL,
@@ -183,7 +146,39 @@ CREATE TABLE `vitals` (
 	`horsepower`	REAL,
 	`fuel_rate`	REAL,
 	`created`	NUMERIC NOT NULL,
-	PRIMARY KEY(id),
-	FOREIGN KEY(`trip_id`) REFERENCES trips(id) ON DELETE CASCADE
-) WITHOUT ROWID;
+	FOREIGN KEY(`trip_id`) REFERENCES `trips`(`id`)
+);
+
+CREATE TABLE "positions" (
+	`id`	INTEGER PRIMARY KEY,
+	`trip_id`	INTEGER NOT NULL,
+	`lat`	REAL,
+	`lon`	REAL,
+	`bearing`	REAL,
+	`altitude`	REAL,
+	`accuracy`	REAL,
+	`speed`	REAL,
+	`satellites`	INTEGER,
+	`accel_x`	REAL,
+	`accel_y`	REAL,
+	`accel_z`	REAL,
+	`gyro_x`	REAL,
+	`gyro_y`	REAL,
+	`gyro_z`	REAL,
+	`created`	NUMERIC NOT NULL,
+	FOREIGN KEY(`trip_id`) REFERENCES `trips`(`id`)
+);
+
+CREATE TABLE "temps" (
+	`id`	INTEGER PRIMARY KEY,
+	`trip_id`	INTEGER NOT NULL,
+	`engine_coolant`	REAL,
+	`intake_air`	REAL,
+	`catalyst`	REAL,
+	`ambient_air`	REAL,
+	`engine_oil`	REAL,
+	`turbocharger`	REAL,
+	`created`	NUMERIC NOT NULL,
+	FOREIGN KEY(`trip_id`) REFERENCES `trips`(`id`)
+);
 ```
