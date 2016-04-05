@@ -2,7 +2,8 @@ Below is the master checklist
 
 ## Setup ##
 - [ ] Create and save vehicles
-- [ ] Create vehicles database
+- [x] Create vehicles database
+- [x] Create test data for database
 - [ ] Create vehicles interface
     - [ ] Design list page
         - [ ] Zero data case - setup blutooth adapter or new vehicle
@@ -21,11 +22,11 @@ Below is the master checklist
 
 ## Recording ##
 - [ ] Database
-    - [ ] Create database tables
-        - [ ] Trips
-        - [ ] Position
-        - [ ] Temps
-        - [ ] Vitals
+    - [x] Create database tables
+        - [x] Trips
+        - [x] Position
+        - [x] Temps
+        - [x] Vitals
     - [x] Create database layout and test file
     - [ ] onCreate and onRefresh
 - [ ] Connect to OBD reader
