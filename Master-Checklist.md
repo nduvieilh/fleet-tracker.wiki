@@ -1,15 +1,25 @@
 Below is the master checklist
+# h1 #
+## h2 ##
+### h3 ###
+#### h4 ####
 
 ## Setup ##
 - [ ] Create and save vehicles
 - [x] Create vehicles database
 - [x] Create test data for database
 - [ ] Create vehicles interface
-    - [ ] Design list page
+    - [x] Design list page
         - [ ] Zero data case - setup blutooth adapter or new vehicle
     - [ ] Design vehicle creation page
         - [ ] Scan for vin to auto fill info
 - [ ] Create settings pages
+    - [ ] Trip review settings
+        - [ ] Trip resolution
+    - [ ] General settings
+        - [ ] Add vehicle
+        - [ ] Unit settings
+        - [ ] 
     - [ ] Settings list page
     - [ ] Units settings
     - [ ] Blutooth adapter settings
