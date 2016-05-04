@@ -1,8 +1,4 @@
 Below is the master checklist
-# h1 #
-## h2 ##
-### h3 ###
-#### h4 ####
 
 ## Setup ##
 - [ ] Create and save vehicles
