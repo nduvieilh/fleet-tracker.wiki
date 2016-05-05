@@ -44,23 +44,23 @@ Stage 1 will be completed for CSC 424 (Capstone) as my senior project.
 
 
 ### Class stuff ###
-- [ ] Create presentation
-	- [ ] Introduction, describe app
-	- [ ] How it works 
-		- [ ] Stage 1 - [ ] Reading in sample trips
-			- [ ] Rebuilding data
-		- [ ] Stage 2 - [ ] Creating the recording process, publish app
-			- [ ] Saving storage space
-				- [ ] Not duplicate data
-				- [ ] Split recording with 
-		- [ ] Stage 3 - [ ] Future development
-	- [ ] Interesting problems to overcome
-		- [ ] Trip resolution
-			- [ ] Switched from distance based to time based
-		- [ ] Activity to Fragment communication through the ViewPagerAdapter
-	- [ ] Stage 2 - [ ] how am I going to release it
-	- [ ] Stage 3 - [ ] Monetization 
-	- [ ] Demo
+- [x] Create presentation
+	- [x] Introduction, describe app
+	- [x] How it works 
+		- [x] Stage 1 - Reading in sample trips
+			- [x] Rebuilding data
+		- [x] Stage 2 - Creating the recording process, publish app
+			- [x] Saving storage space
+				- [x] Not duplicate data
+				- [x] Split recording with 
+		- [x] Stage 3 - Future development
+	- [x] Interesting problems to overcome
+		- [x] Trip resolution
+			- [x] Switched from distance based to time based
+		- [x] Activity to Fragment communication through the ViewPagerAdapter
+	- [x] Stage 2 - how am I going to release it
+	- [x] Stage 3 - Monetization 
+	- [x] Demo
 - [ ] Create report
 	- [ ] Introduction, what is the purpose of your app
 	- [ ] Technique detail
