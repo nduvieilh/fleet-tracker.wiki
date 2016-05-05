@@ -11,7 +11,7 @@ Stage 1 will be completed for CSC 424 (Capstone) as my senior project.
 ### Initial setup ###
 - [x] Create initial app 
 - [x] Setup github account
-	- [ ] Pick a license
+	- [x] Pick a license
 	- [ ] Create readme
 - [x] Database
 	- [x] Create tables
