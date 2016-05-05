@@ -13,7 +13,7 @@ Stage 1 will be completed for CSC 424 (Capstone) as my senior project.
 - [x] Setup github account
 	- [ ] Pick a license
 	- [ ] Create readme
-- [ ] Database
+- [x] Database
 	- [x] Create tables
 		- [x] vehicles
 		- [x] trips
@@ -124,20 +124,20 @@ Stage 1 will be completed for CSC 424 (Capstone) as my senior project.
 				- [ ] Update map with selected filter
 					- [ ] POI
 					- [ ] Temps
-					- [ ] RPMs
-					- [ ] Fuel consumption
+					- [x] RPMs
+					- [x] Fuel consumption
 					- [ ] Gears
 		- [ ] TripInfoFragment
-			- [ ] Info boxes
-				- [ ] Top speed
-				- [ ] Average MPG
-				- [ ] Time Moving
-				- [ ] Time Stationary
-			- [ ] Info list
+			- [x] Quick Stats
+				- [x] Top speed
+				- [x] Average MPG
+				- [x] Time Moving
+				- [x] Time Stationary
+			- [ ] Driving Record
 				- [ ] Stops (hard stops)
 				- [ ] Turns (hard turns)
 				- [ ] Accelerations (hard accelerations)
-			- Zero-data case
+			- [ ] Zero-data case
 
 #### Vital Object ####
 - [x] Configure for ORMlite
@@ -164,8 +164,8 @@ Stage 1 will be completed for CSC 424 (Capstone) as my senior project.
 - [ ] Vehicle settings
 	- [ ] Add vehicle
 	- [ ] Edit vehicle
-- [ ] Trip settings
-	- [ ] Add action bar to prefenceActivity
+- [x] Trip settings
+	- [x] Add action bar to prefenceActivity
 	- [x] Trip resolution (min time between each entry on map)
 
 
